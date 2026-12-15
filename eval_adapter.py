@@ -12,8 +12,11 @@ base-model pass, so both numbers come from identical weights + adapter toggle.
 import glob
 import json
 import math
+import os
 import sys
 from pathlib import Path
+
+os.environ.setdefault("USE_HUB_KERNELS", "NO")  # avoid hub kernel fetch stalls
 
 import torch
 from datasets import load_dataset
