@@ -1,0 +1,7 @@
+# Large generated artifacts and logs (not source)
+*.log
+data_cache/
+runs/
+pdf_work/
+__pycache__/
+*.pyc
