@@ -104,6 +104,10 @@ def main():
                     help="only tokenize/pack the dataset, no training")
     ap.add_argument("--resume", action="store_true",
                     help="resume from the latest checkpoint in --out")
+    ap.add_argument("--save-steps", type=int, default=None,
+                    help="checkpoint interval in optimizer steps (default: steps//4, min 100)")
+    ap.add_argument("--save-limit", type=int, default=2,
+                    help="max checkpoints kept on disk")
     args = ap.parse_args()
 
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
@@ -162,8 +166,8 @@ def main():
         lr_scheduler_type="cosine",
         warmup_steps=max(10, args.steps // 20),
         logging_steps=10,
-        save_steps=max(100, args.steps // 4),
-        save_total_limit=2,
+        save_steps=args.save_steps or max(100, args.steps // 4),
+        save_total_limit=args.save_limit,
         bf16=True,
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
