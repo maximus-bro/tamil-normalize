@@ -19,8 +19,8 @@ DHARMA = Path(r"C:\Users\akalv\tamil-normalize\dharma")
 NORMALIZED = Path(r"E:\TamilWorks\Tamil\dataset\Grounding Dataset\normalized")
 OUT = DHARMA / "mixed" / "train" / "mix.jsonl"
 
-CHOLA_REPEAT = 2
-GENERAL_CHARS = 6_300_000   # ~2.6M tokens
+CHOLA_REPEAT = 1
+GENERAL_CHARS = 6_300_000   # ~2.6M tokens of replay
 
 SUPER = dict.fromkeys("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", None)
 FIX = {"꞉": ":", "ʼ": "", "·": "", "\u200c": "", "\u200d": "", "\ufeff": ""}
@@ -38,7 +38,10 @@ def clean(s: str) -> str:
 
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    chola = [json.loads(l) for l in open(DHARMA / "chola_inscriptions.jsonl", encoding="utf-8")]
+    src = DHARMA / "chola_inscriptions_plus.jsonl"
+    if not src.exists():
+        src = DHARMA / "chola_inscriptions.jsonl"
+    chola = [json.loads(l) for l in open(src, encoding="utf-8")]
     n_chola = 0
     with open(OUT, "w", encoding="utf-8") as out:
         for _ in range(CHOLA_REPEAT):

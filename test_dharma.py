@@ -10,6 +10,7 @@ with Aksharamukha first. Grantha letters (ś ṣ j h) map to ஶ ஷ ஜ ஹ.
 import math
 import os
 import re
+import sys
 
 os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
@@ -19,7 +20,8 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 MODEL = "google/gemma-4-E2B"
-ADAPTER = r"C:\Users\akalv\tamil-normalize\runs\gemma4-e2b-tamil-qlora-20M"
+ADAPTER = sys.argv[1] if len(sys.argv) > 1 else \
+    r"C:\Users\akalv\tamil-normalize\runs\gemma4-e2b-tamil-qlora-20M"
 DHARMA = r"C:\Users\akalv\tamil-normalize\dharma_sii21.txt"
 MAX_LEN = 1024
 
