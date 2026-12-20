@@ -9,3 +9,4 @@ Append one line per gated commit:
 **[2 | 2026-12-20] DONE_VERIFIED -> DOC-002 - mother (architecture system map)**
 **[3 | 2026-12-20] DONE_VERIFIED -> DOC-004 - mother (PDF pipeline)**
 **[4 | 2026-12-20] DONE_VERIFIED -> DOC-006 - mother (training)**
+**[5 | 2026-12-20] DONE_VERIFIED -> DOC-003 - mother (normalize, verify, merge-pdf)**
