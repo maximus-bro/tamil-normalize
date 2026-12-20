@@ -108,6 +108,8 @@ def main():
                     help="checkpoint interval in optimizer steps (default: steps//4, min 100)")
     ap.add_argument("--save-limit", type=int, default=2,
                     help="max checkpoints kept on disk")
+    ap.add_argument("--init-adapter", default=None,
+                    help="continue training from an existing LoRA adapter")
     args = ap.parse_args()
 
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
@@ -153,7 +155,12 @@ def main():
         bias="none", task_type="CAUSAL_LM",
         target_modules=lora_targets(model),
     )
-    model = get_peft_model(model, lora)
+    if args.init_adapter:
+        from peft import PeftModel
+        print(f"[lora] continuing from adapter {args.init_adapter}", flush=True)
+        model = PeftModel.from_pretrained(model, args.init_adapter, is_trainable=True)
+    else:
+        model = get_peft_model(model, lora)
     model.enable_input_require_grads()  # required for gradient checkpointing + PEFT
     model.print_trainable_parameters()
 
