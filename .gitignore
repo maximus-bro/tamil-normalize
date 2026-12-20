@@ -7,3 +7,5 @@ __pycache__/
 *.pyc
 dharma_sii21*.txt
 dharma/
+archive_org_pdfs/
+web_corpora/

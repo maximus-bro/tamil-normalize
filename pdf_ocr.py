@@ -18,7 +18,7 @@ from pathlib import Path
 
 TESS = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 TESSDATA = r"C:\Users\akalv\tessdata"
-LANG = "tam_best"
+LANG = os.environ.get("OCR_LANG", "tam_best")
 DPI = 300
 WORKERS = min(8, os.cpu_count() or 4)
 OUT = Path(r"C:\Users\akalv\tamil-normalize\pdf_work")
@@ -89,6 +89,11 @@ PDFS = [
 
 
 def main():
+    args = sys.argv[1:]
+    if args:
+        for a in args:
+            ocr_pdf(Path(a))
+        return
     src = Path(r"E:\TamilWorks\Tamil\dataset\Grounding Dataset\Tamil-Inscriptions-PDF-Corpus")
     for name in PDFS:
         p = src / name
