@@ -14,3 +14,4 @@ Append one line per gated commit:
 **[7 | 2026-12-20] DONE_VERIFIED -> DOC-005 - mother (DHARMA pipeline + web corpora)**
 **[8 | 2026-12-20] DONE_VERIFIED -> DOC-008 - mother (workbench app)**
 **[9 | 2026-12-20] DONE_VERIFIED -> DOC-009 - mother (operations + reference)**
+**[10 | 2026-12-20] DONE_VERIFIED -> DOC-010 - mother (wire planned links in index)**

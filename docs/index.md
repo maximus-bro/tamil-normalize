@@ -30,28 +30,28 @@ flowchart TD
 
 ### 01 - Architecture
 
-- System map (planned: `01-architecture/system-map.md`) - five data sources to normalized corpus to training to adapters to app.
+- [System map](01-architecture/system-map.md) - five data sources to normalized corpus to training to adapters to app.
 
 ### 02 - Components
 
-- Normalize: `normalize.py` (planned: `02-components/normalize.md`)
-- Verify: `verify.py` (planned: `02-components/verify.md`)
-- Merge PDF output: `merge_pdf.py` (planned: `02-components/merge-pdf.md`)
-- The PDF pipeline (planned: `02-components/pdf-pipeline.md`)
-- The DHARMA pipeline (planned: `02-components/dharma-pipeline.md`)
-- Web corpora (planned: `02-components/web-corpora.md`)
-- Training (planned: `02-components/training.md`)
-- Evaluation and chat (planned: `02-components/evaluation.md`)
-- The workbench app (planned: `02-components/workbench-app.md`)
+- [Normalize](02-components/normalize.md): `normalize.py`
+- [Verify](02-components/verify.md): `verify.py`
+- [Merge PDF output](02-components/merge-pdf.md): `merge_pdf.py`
+- The [PDF pipeline](02-components/pdf-pipeline.md)
+- The [DHARMA pipeline](02-components/dharma-pipeline.md)
+- [Web corpora](02-components/web-corpora.md)
+- [Training](02-components/training.md)
+- [Evaluation and chat](02-components/evaluation.md)
+- The [workbench app](02-components/workbench-app.md)
 
 ### 04 - Operations
 
-- Environment setup (planned: `04-operations/environment.md`)
-- GPU notes (planned: `04-operations/gpu-notes.md`)
+- [Environment setup](04-operations/environment.md)
+- [GPU notes](04-operations/gpu-notes.md)
 
 ### 05 - Reference
 
-- Known issues (planned: `05-reference/known-issues.md`)
+- [Known issues](05-reference/known-issues.md)
 
 ## I want to...
 
@@ -59,17 +59,17 @@ flowchart TD
 |---|---|
 | Understand a word I keep seeing | [Vocabulary](00-start-here/vocabulary.md) |
 | Get something running fast | [Quickstart](00-start-here/quickstart.md) |
-| See how all the scripts fit together | System map (planned: `01-architecture/system-map.md`) |
-| Know how text is cleaned, filtered and deduplicated | Normalize (planned: `02-components/normalize.md`) |
-| Prove the output shards are valid | Verify (planned: `02-components/verify.md`) |
-| Understand OCR of scanned Tamil PDFs | PDF pipeline (planned: `02-components/pdf-pipeline.md`) |
-| Understand the DHARMA XML and IAST conversion | DHARMA pipeline (planned: `02-components/dharma-pipeline.md`) |
-| See what was collected from the web | Web corpora (planned: `02-components/web-corpora.md`) |
-| Train or fine-tune a model | Training (planned: `02-components/training.md`) |
-| Measure whether an adapter beats the base model | Evaluation (planned: `02-components/evaluation.md`) |
-| Use the Streamlit app | Workbench app (planned: `02-components/workbench-app.md`) |
-| Set up the machine from scratch | Environment (planned: `04-operations/environment.md`), GPU notes (planned: `04-operations/gpu-notes.md`) |
-| Debug a real failure | Known issues (planned: `05-reference/known-issues.md`) |
+| See how all the scripts fit together | [System map](01-architecture/system-map.md) |
+| Know how text is cleaned, filtered and deduplicated | [Normalize](02-components/normalize.md) |
+| Prove the output shards are valid | [Verify](02-components/verify.md) |
+| Understand OCR of scanned Tamil PDFs | [PDF pipeline](02-components/pdf-pipeline.md) |
+| Understand the DHARMA XML and IAST conversion | [DHARMA pipeline](02-components/dharma-pipeline.md) |
+| See what was collected from the web | [Web corpora](02-components/web-corpora.md) |
+| Train or fine-tune a model | [Training](02-components/training.md) |
+| Measure whether an adapter beats the base model | [Evaluation](02-components/evaluation.md) |
+| Use the Streamlit app | [Workbench app](02-components/workbench-app.md) |
+| Set up the machine from scratch | [Environment](04-operations/environment.md), [GPU notes](04-operations/gpu-notes.md) |
+| Debug a real failure | [Known issues](05-reference/known-issues.md) |
 
 ## Where to next
 
